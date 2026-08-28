@@ -237,7 +237,7 @@ class ExifHeader:
         stop_tag: str,
     ) -> Tuple[str, bool]:
         # TODO: use only one type
-        if count == 1 and field_type != FieldType.ASCII:
+        if count == 1 and field_type != FieldType.ASCII and values:
             printable = str(values[0])
         elif count > 50 and len(values) > 20 and not isinstance(values, str):
             if self.truncate_tags:
